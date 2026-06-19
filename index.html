@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metodo Puente — Sistema de Contenido para Marcas Personales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0e;
+  --bg1:#111116;
+  --bg2:#17171f;
+  --bg3:#1e1e28;
+  --border:#2a2a38;
+  --border2:#3a3a50;
+  --txt:#eeeef4;
+  --txt2:#a0a0b8;
+  --txt3:#606078;
+  --gold:#d4a843;
+  --gold2:#f0c860;
+  --gold-bg:rgba(212,168,67,0.08);
+  --gold-border:rgba(212,168,67,0.25);
+  --purple:#8b5cf6;
+  --purple-bg:rgba(139,92,246,0.08);
+  --teal:#14b8a6;
+  --teal-bg:rgba(20,184,166,0.08);
+  --red:#ef4444;
+  --red-bg:rgba(239,68,68,0.08);
+  --green:#22c55e;
+  --green-bg:rgba(34,197,94,0.08);
+  --blue:#3b82f6;
+  --blue-bg:rgba(59,130,246,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:"Inter",sans-serif;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,11,14,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px}
+.nav-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:58px}
+.nav-logo{font-family:"Playfair Display",serif;font-size:18px;font-weight:700;color:var(--gold);letter-spacing:-.3px}
+.nav-links{display:flex;gap:4px}
+.nav-link{color:var(--txt3);font-size:13px;font-weight:500;padding:6px 14px;border-radius:6px;cursor:pointer;text-decoration:none;transition:all .15s;border:none;background:transparent}
+.nav-link:hover,.nav-link.active{color:var(--txt);background:var(--bg2)}
+
+/* LAYOUT */
+main{max-width:960px;margin:0 auto;padding:80px 24px 100px}
+
+/* HERO */
+.hero{text-align:center;padding:80px 0 60px}
+.hero-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);background:var(--gold-bg);border:1px solid var(--gold-border);padding:5px 14px;border-radius:100px;margin-bottom:28px}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(38px,6vw,62px);line-height:1.1;font-weight:900;letter-spacing:-1.5px;margin-bottom:22px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{font-size:18px;color:var(--txt2);max-width:600px;margin:0 auto 36px;line-height:1.65}
+.hero-meta{display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
+.hero-meta-item{text-align:center}
+.hero-meta-num{font-size:28px;font-weight:800;color:var(--gold)}
+.hero-meta-label{font-size:12px;color:var(--txt3);text-transform:uppercase;letter-spacing:.8px}
+
+/* SECTION */
+section{padding:80px 0;border-top:1px solid var(--border)}
+.sec-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:16px}
+.sec-tag.gold{color:var(--gold);background:var(--gold-bg);border:1px solid var(--gold-border)}
+.sec-tag.purple{color:var(--purple);background:var(--purple-bg);border:1px solid rgba(139,92,246,.25)}
+.sec-tag.teal{color:var(--teal);background:var(--teal-bg);border:1px solid rgba(20,184,166,.25)}
+.sec-title{font-family:"Playfair Display",serif;font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.15;letter-spacing:-.8px;margin-bottom:14px}
+.sec-sub{font-size:16px;color:var(--txt2);max-width:680px;margin-bottom:48px;line-height:1.65}
+
+/* CARDS GRID */
+.cards-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:24px 0}
+.cards-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0}
+.card{background:var(--bg1);border:1px solid var(--border);border-radius:14px;padding:24px}
+.card-icon{font-size:22px;margin-bottom:14px}
+.card h3{font-size:15px;font-weight:700;margin-bottom:8px;color:var(--txt)}
+.card p{font-size:13.5px;color:var(--txt2);line-height:1.6}
+
+/* ESTRUCTURA 5 PARTES */
+.estructura{display:flex;flex-direction:column;gap:0;margin:32px 0}
+.e-item{display:grid;grid-template-columns:80px 1fr;border:1px solid var(--border);background:var(--bg1);overflow:hidden}
+.e-item:first-child{border-radius:14px 14px 0 0}
+.e-item:last-child{border-radius:0 0 14px 14px}
+.e-item+.e-item{border-top:none}
+.e-label{padding:20px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--bg2);border-right:1px solid var(--border)}
+.e-label .e-time{font-size:10px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:.6px}
+.e-label .e-name{font-size:11px;font-weight:800;text-align:center;text-transform:uppercase;letter-spacing:.5px}
+.e-body{padding:20px 24px}
+.e-body h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.e-body p{font-size:13px;color:var(--txt2);line-height:1.6}
+.e-body .e-example{font-size:12.5px;color:var(--txt3);font-style:italic;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
+.e-item.gancho{background:rgba(239,68,68,.04)}.e-item.gancho .e-name{color:var(--red)}
+.e-item.contexto{background:rgba(96,96,120,.04)}.e-item.contexto .e-name{color:var(--txt2)}
+.e-item.desarrollo{background:rgba(20,184,166,.04)}.e-item.desarrollo .e-name{color:var(--teal)}
+.e-item.puente{background:rgba(139,92,246,.04)}.e-item.puente .e-name{color:var(--purple)}
+.e-item.cta{background:rgba(212,168,67,.04)}.e-item.cta .e-name{color:var(--gold)}
+
+/* FILTROS */
+.filtros-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:24px 0}
+.filtro{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;position:relative;overflow:hidden}
+.filtro::before{content:attr(data-n);position:absolute;top:10px;right:14px;font-size:28px;font-weight:900;color:var(--gold);opacity:.12}
+.filtro h4{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:5px}
+.filtro p{font-size:12px;color:var(--txt2);line-height:1.55}
+
+/* FORMATOS */
+.formato-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.ftab{font-size:12px;font-weight:600;padding:6px 14px;border-radius:100px;border:1px solid var(--border);color:var(--txt3);cursor:pointer;transition:all .15s;background:transparent}
+.ftab.active{background:var(--gold-bg);border-color:var(--gold-border);color:var(--gold)}
+.formato-panel{display:none;animation:fadein .2s ease}
+.formato-panel.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.formato-detail{background:var(--bg1);border:1px solid var(--border);border-radius:14px;padding:24px}
+.formato-row{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.formato-row:last-child{border-bottom:none}
+.formato-key{font-size:11px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:.6px;padding-top:2px}
+.formato-val{font-size:13.5px;color:var(--txt2);line-height:1.6}
+
+/* REFERENTES */
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:24px 0}
+.ref-card{background:var(--bg1);border:1px solid var(--border);border-radius:14px;padding:22px;position:relative}
+.ref-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#000;margin-bottom:14px}
+.ref-name{font-size:15px;font-weight:700;margin-bottom:3px}
+.ref-role{font-size:11px;text-transform:uppercase;letter-spacing:.6px;font-weight:600;margin-bottom:10px}
+.ref-quote{font-size:12.5px;color:var(--txt2);font-style:italic;line-height:1.55;padding:10px;border-radius:8px;margin-bottom:10px}
+.ref-apply{font-size:12.5px;color:var(--txt2);line-height:1.55}
+.ref-apply strong{color:var(--txt);font-size:11px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:3px}
+
+/* DIAGNOSTICO */
+.diag-intro{background:var(--gold-bg);border:1px solid var(--gold-border);border-radius:14px;padding:24px;margin-bottom:32px}
+.diag-intro h3{font-size:16px;font-weight:700;color:var(--gold);margin-bottom:8px}
+.diag-intro p{font-size:14px;color:var(--txt2);line-height:1.6}
+.question-card{background:var(--bg1);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:12px}
+.q-num{font-size:10px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.q-text{font-size:15px;font-weight:600;color:var(--txt);margin-bottom:10px}
+.q-area{width:100%;min-height:80px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--txt);font-family:"Inter",sans-serif;font-size:13.5px;resize:vertical;outline:none;transition:border-color .15s}
+.q-area:focus{border-color:var(--gold)}
+.q-hint{font-size:11.5px;color:var(--txt3);margin-top:6px;font-style:italic}
+.export-btn{display:flex;align-items:center;gap:10px;background:var(--gold);color:#000;font-weight:700;font-size:14px;padding:14px 28px;border-radius:10px;border:none;cursor:pointer;margin:32px auto 0;font-family:"Inter",sans-serif;transition:opacity .15s}
+.export-btn:hover{opacity:.88}
+
+/* PRECIOS */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:32px 0}
+.price-card{background:var(--bg1);border:1px solid var(--border);border-radius:16px;padding:28px;position:relative;overflow:hidden}
+.price-card.featured{border-color:var(--gold);background:linear-gradient(145deg,rgba(212,168,67,.06),var(--bg1))}
+.price-featured-badge{position:absolute;top:16px;right:16px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;background:var(--gold);color:#000;padding:4px 10px;border-radius:100px}
+.price-plan{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--txt3);margin-bottom:8px}
+.price-name{font-family:"Playfair Display",serif;font-size:22px;font-weight:700;color:var(--txt);margin-bottom:6px;line-height:1.2}
+.price-duration{font-size:12px;color:var(--txt3);margin-bottom:18px}
+.price-amount{margin-bottom:6px}
+.price-sol{font-size:32px;font-weight:900;color:var(--txt)}
+.price-dol{font-size:14px;color:var(--gold);font-weight:600;margin-left:8px}
+.price-note{font-size:11px;color:var(--txt3);margin-bottom:22px}
+.price-divider{height:1px;background:var(--border);margin:18px 0}
+.price-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--txt3);margin-bottom:10px}
+.price-feature{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--txt2);line-height:1.5;padding:5px 0;border-bottom:1px solid var(--border)}
+.price-feature:last-child{border-bottom:none}
+.price-feature .pf-check{color:var(--gold);font-size:14px;margin-top:1px;flex-shrink:0}
+.price-tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;margin:2px 0;background:var(--bg3);color:var(--txt2)}
+.price-cta{display:block;text-align:center;background:var(--gold);color:#000;font-weight:700;font-size:14px;padding:13px;border-radius:10px;margin-top:24px;text-decoration:none;transition:opacity .15s}
+.price-cta:hover{opacity:.88}
+.tc-note{text-align:center;font-size:12px;color:var(--txt3);margin-top:16px}
+
+/* OBJECIONES */
+.obj-grid{display:flex;flex-direction:column;gap:0;margin:32px 0}
+.obj-card{background:var(--bg1);border:1px solid var(--border);border-radius:0;padding:0;overflow:hidden;cursor:pointer}
+.obj-card:first-child{border-radius:14px 14px 0 0}
+.obj-card:last-child{border-radius:0 0 14px 14px}
+.obj-card+.obj-card{border-top:none}
+.obj-head{display:flex;align-items:center;gap:14px;padding:18px 22px;transition:background .15s}
+.obj-head:hover{background:var(--bg2)}
+.obj-icon{font-size:18px;flex-shrink:0;width:32px;text-align:center}
+.obj-question{font-size:14px;font-weight:600;color:var(--txt);flex:1}
+.obj-chev{font-size:16px;color:var(--txt3);transition:transform .2s}
+.obj-card.open .obj-chev{transform:rotate(90deg);color:var(--gold)}
+.obj-body{display:none;padding:0 22px 22px 68px;border-top:1px solid var(--border)}
+.obj-card.open .obj-body{display:block}
+.obj-body .obj-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--gold);margin-bottom:8px;padding-top:16px}
+.obj-body p{font-size:13.5px;color:var(--txt2);line-height:1.65;margin-bottom:8px}
+.obj-body p:last-child{margin-bottom:0}
+.obj-body .obj-highlight{background:var(--gold-bg);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:12px 16px;font-size:13px;color:var(--txt);font-weight:500;margin-top:12px}
+
+/* RAZONES */
+.razones-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:32px 0}
+.razon{background:var(--bg1);border:1px solid var(--border);border-radius:14px;padding:24px;border-top:3px solid var(--gold)}
+.razon-icon{font-size:26px;margin-bottom:14px}
+.razon h3{font-size:15px;font-weight:700;margin-bottom:8px}
+.razon p{font-size:13px;color:var(--txt2);line-height:1.6}
+
+/* CALLOUT */
+.callout{background:var(--gold-bg);border:1px solid var(--gold-border);border-radius:14px;padding:28px;margin:32px 0;text-align:center}
+.callout h3{font-family:"Playfair Display",serif;font-size:24px;font-weight:700;color:var(--gold);margin-bottom:12px}
+.callout p{font-size:15px;color:var(--txt2);line-height:1.65;max-width:600px;margin:0 auto 20px}
+.callout a{display:inline-block;background:var(--gold);color:#000;font-weight:700;font-size:14px;padding:13px 28px;border-radius:10px;text-decoration:none;transition:opacity .15s}
+.callout a:hover{opacity:.88}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:40px 24px;text-align:center;background:var(--bg1)}
+.footer-inner{max-width:960px;margin:0 auto}
+.footer-logo{font-family:"Playfair Display",serif;font-size:22px;font-weight:700;color:var(--gold);margin-bottom:8px}
+.footer-sub{font-size:13px;color:var(--txt3)}
+
+/* UTIL */
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;border:1px solid}
+.badge-gold{color:var(--gold);background:var(--gold-bg);border-color:var(--gold-border)}
+.badge-purple{color:var(--purple);background:var(--purple-bg);border-color:rgba(139,92,246,.25)}
+.badge-teal{color:var(--teal);background:var(--teal-bg);border-color:rgba(20,184,166,.25)}
+.badge-red{color:var(--red);background:var(--red-bg);border-color:rgba(239,68,68,.25)}
+.badge-green{color:var(--green);background:var(--green-bg);border-color:rgba(34,197,94,.25)}
+.reciclaje-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0}
+.reciclaje-node{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:600;text-align:center}
+.reciclaje-arrow{color:var(--txt3);font-size:18px}
+.estilos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:20px 0}
+.estilo-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px}
+.estilo-card h4{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:5px}
+.estilo-card p{font-size:12px;color:var(--txt2);line-height:1.5}
+
+@media(max-width:680px){
+  .nav-links{display:none}
+  .e-item{grid-template-columns:1fr}
+  .e-label{flex-direction:row;border-right:none;border-bottom:1px solid var(--border);padding:10px 16px}
+  .formato-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Metodo Puente&#8482;</div>
+    <div class="nav-links">
+      <a class="nav-link active" href="#metodologia">Metodologia</a>
+      <a class="nav-link" href="#diagnostico">Diagnostico</a>
+      <a class="nav-link" href="#precios">Precios</a>
+      <a class="nav-link" href="#porque">Por que contratarnos</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Sistema profesional de contenido</div>
+  <h1>Tu marca personal<br>construida con <em>sistema,</em><br>no con suerte</h1>
+  <p>No creamos posts. Construimos un sistema de contenido estrategico que atrae, educa, convierte y vende — usando metodologia validada con mas de 7 referentes internacionales.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><div class="hero-meta-num">7</div><div class="hero-meta-label">Referentes metodologicos</div></div>
+    <div class="hero-meta-item"><div class="hero-meta-num">5</div><div class="hero-meta-label">Capas de validacion</div></div>
+    <div class="hero-meta-item"><div class="hero-meta-num">6+</div><div class="hero-meta-label">Formatos por idea madre</div></div>
+    <div class="hero-meta-item"><div class="hero-meta-num">3</div><div class="hero-meta-label">Planes de servicio</div></div>
+  </div>
+</div>
+
+<!-- ===========================
+     SECCION 1: METODOLOGIA
+     =========================== -->
+<section id="metodologia">
+  <span class="sec-tag gold">01 — Metodologia</span>
+  <h2 class="sec-title">El sistema que hace que cada pieza<br>tenga una razon de existir</h2>
+  <p class="sec-sub">Cada accion tiene funcion. Cada formato tiene proposito. Cada guion pasa por 5 filtros antes de publicarse. Asi funciona nuestro sistema.</p>
+
+  <!-- ESTRUCTURA 5 PARTES -->
+  <h3 style="font-size:18px;font-weight:700;margin-bottom:8px">La estructura de todo contenido que creamos</h3>
+  <p style="font-size:14px;color:var(--txt2);margin-bottom:20px">Cada pieza — sea un Reel de 60 segundos o un carrusel de 8 slides — sigue esta arquitectura exacta. Sin excepcion.</p>
+  <div class="estructura">
+    <div class="e-item gancho">
+      <div class="e-label"><span class="e-time">0 — 5s</span><span class="e-name" style="color:var(--red)">Gancho</span></div>
+      <div class="e-body">
+        <h4>Detiene el scroll en los primeros 3 segundos</h4>
+        <p>Pregunta que confronta una creencia, afirmacion polemica, estadistica sorprendente o situacion de identidad. El objetivo es activar curiosidad o miedo a perderse algo antes de que el cerebro decida pasar.</p>
+        <div class="e-example">Ejemplo real: "¿Sabes por que hay personas que ganan bien y siguen siendo pobres? No es el dinero — es la pregunta que se hacen cada mes."</div>
+      </div>
+    </div>
+    <div class="e-item contexto">
+      <div class="e-label"><span class="e-time">5 — 15s</span><span class="e-name" style="color:var(--txt2)">Contexto</span></div>
+      <div class="e-body">
+        <h4>El marco que hace relevante el gancho</h4>
+        <p>Explica brevemente por que el tema importa para este espectador en particular. Activa la identificacion: el espectador debe sentir que esto fue hecho para el.</p>
+        <div class="e-example">Texto en pantalla que refuerza la idea. Sin relleno: cada frase aporta valor o intriga.</div>
+      </div>
+    </div>
+    <div class="e-item desarrollo">
+      <div class="e-label"><span class="e-time">15 — 40s</span><span class="e-name" style="color:var(--teal)">Desarrollo</span></div>
+      <div class="e-body">
+        <h4>El contraste que transforma la percepcion</h4>
+        <p>Mostramos la diferencia entre el camino equivocado y el correcto, con numeros concretos y ejemplos reales. Activacion reptiliana: el cerebro responde a cifras especificas, no a generalidades.</p>
+        <div class="e-example">Pantalla dividida: ERROR (rojo) vs CORRECTO (dorado). Cada numero permanece en pantalla minimo 1.2 segundos.</div>
+      </div>
+    </div>
+    <div class="e-item puente">
+      <div class="e-label"><span class="e-time">40 — 50s</span><span class="e-name" style="color:var(--purple)">Puente</span></div>
+      <div class="e-body">
+        <h4>El momento de humanizacion y autoridad</h4>
+        <p>Conectamos la tactica con la experiencia personal o el caso real. "Yo tambien cometi este error." Este es el elemento que construye confianza — la audiencia no admira desde lejos, se identifica.</p>
+        <div class="e-example">El puente narrativo es el nucleo del Metodo Puente: tactica → mentalidad → resultado verificable.</div>
+      </div>
+    </div>
+    <div class="e-item cta">
+      <div class="e-label"><span class="e-time">50 — 60s</span><span class="e-name" style="color:var(--gold)">CTA</span></div>
+      <div class="e-body">
+        <h4>La conversion que filtra al comprador del curioso</h4>
+        <p>Una sola accion, con una palabra clave magnetica que convierte comentarios en leads calificados. "Comenta SISTEMA y te envio el desglose completo." La palabra clave es el filtro automatico.</p>
+        <div class="e-example">Nunca dos CTAs en el mismo contenido. Una accion, una promesa, una palabra clave.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 FILTROS -->
+  <h3 style="font-size:18px;font-weight:700;margin:48px 0 8px">Los 6 filtros de validacion — ninguna idea se publica sin pasar por aqui</h3>
+  <p style="font-size:14px;color:var(--txt2);margin-bottom:6px">Si no pasa los 6 filtros, la idea no es publicable — o necesita transformarse hasta que lo haga.</p>
+  <div class="filtros-grid">
+    <div class="filtro" data-n="1"><h4>Contracorriente</h4><p>Va en contra de la creencia masiva. Si todos dicen lo mismo, este contenido dice algo distinto — con fundamento.</p></div>
+    <div class="filtro" data-n="2"><h4>Filtro 5/50</h4><p>El gancho funciona en 5 segundos. El tema afecta al 50% o mas de tu audiencia. Si no es masivo, no es viral.</p></div>
+    <div class="filtro" data-n="3"><h4>Unicidad</h4><p>Ningun otro creador en el nicho lo esta haciendo de esta forma especifica. Si existe, lo diferenciamos.</p></div>
+    <div class="filtro" data-n="4"><h4>Aplicable</h4><p>El espectador puede actuar con esta informacion esta misma semana, sin grandes inversiones ni requisitos previos.</p></div>
+    <div class="filtro" data-n="5"><h4>Polemico</h4><p>Genera comentarios de desacuerdo controlado. La polemica es combustible del algoritmo — sin ser ofensivo.</p></div>
+    <div class="filtro" data-n="6"><h4>Personaje congruente</h4><p>El creador tiene autoridad real para decir esto. Sus resultados o experiencia lo respaldan. No es opinion vacia.</p></div>
+  </div>
+
+  <!-- FUNCION POR FORMATO -->
+  <h3 style="font-size:18px;font-weight:700;margin:48px 0 8px">Funcion por formato — cada pieza tiene un trabajo especifico</h3>
+  <p style="font-size:14px;color:var(--txt2);margin-bottom:20px">No publicamos por publicar. Cada formato tiene una unica funcion dentro del sistema.</p>
+  <div id="formato-tabs" class="formato-tabs"></div>
+  <div id="formato-panels"></div>
+
+  <!-- RECICLAJE -->
+  <h3 style="font-size:18px;font-weight:700;margin:48px 0 8px">De una idea madre a 6+ activos de contenido</h3>
+  <p style="font-size:14px;color:var(--txt2);margin-bottom:4px">Una sola idea bien trabajada genera una semana entera de contenido en multiples plataformas.</p>
+  <div class="reciclaje-flow" style="margin:20px 0">
+    <div class="reciclaje-node" style="background:var(--gold-bg);border-color:var(--gold-border);color:var(--gold);font-weight:700">IDEA MADRE</div>
+    <span class="reciclaje-arrow">→</span>
+    <div class="reciclaje-node">2 Carruseles<br><small style="color:var(--txt3)">IG · TikTok</small></div>
+    <span class="reciclaje-arrow">+</span>
+    <div class="reciclaje-node">2 Guiones cortos<br><small style="color:var(--txt3)">Reel 60s</small></div>
+    <span class="reciclaje-arrow">+</span>
+    <div class="reciclaje-node">Secuencia Stories<br><small style="color:var(--txt3)">7 dias</small></div>
+    <span class="reciclaje-arrow">+</span>
+    <div class="reciclaje-node">Estado WhatsApp<br><small style="color:var(--txt3)">24h</small></div>
+    <span class="reciclaje-arrow">+</span>
+    <div class="reciclaje-node">Guion YouTube<br><small style="color:var(--txt3)">12-18 min</small></div>
+  </div>
+
+  <!-- ESTILOS DE VIDEO -->
+  <h3 style="font-size:18px;font-weight:700;margin:32px 0 8px">Estilos de produccion para cada guion</h3>
+  <p style="font-size:14px;color:var(--txt2);margin-bottom:6px">Un mismo guion puede producirse en diferentes estilos segun el objetivo y el nivel de produccion disponible.</p>
+  <div class="estilos-grid">
+    <div class="estilo-card"><h4>POV</h4><p>Punto de vista inmersivo. El espectador vive la situacion desde adentro. Alto impacto emocional.</p></div>
+    <div class="estilo-card"><h4>Personaje</h4><p>El creador interpreta un rol o tipo de persona. Permite dramatizar sin perder autenticidad.</p></div>
+    <div class="estilo-card"><h4>Pantalla</h4><p>Screen recording con voz en off. Ideal para tutoriales, comparativas y demostraciones paso a paso.</p></div>
+    <div class="estilo-card"><h4>Selfie</h4><p>Formato directo y cercano. Genera mayor intimidad y confianza. Cero produccion requerida.</p></div>
+    <div class="estilo-card"><h4>Documental</h4><p>B-roll + narrador. Profundidad narrativa para temas complejos que requieren evidencia visual.</p></div>
+    <div class="estilo-card"><h4>Podcast</h4><p>Formato conversacional. Ideal para entrevistas o temas de autoridad. Facil de reciclar en clips.</p></div>
+  </div>
+
+  <!-- REFERENTES -->
+  <h3 style="font-size:18px;font-weight:700;margin:48px 0 8px">Los 7 referentes del sistema — cada uno cumple una funcion especifica</h3>
+  <p style="font-size:14px;color:var(--txt2);margin-bottom:20px">No se imitan — se extraen sus tecnicas y se aplican con la voz autentica de cada marca.</p>
+  <div class="ref-grid" id="ref-grid"></div>
+</section>
+
+<!-- ===========================
+     SECCION 2: DIAGNOSTICO
+     =========================== -->
+<section id="diagnostico">
+  <span class="sec-tag purple">02 — Diagnostico</span>
+  <h2 class="sec-title">Conocete antes de que<br>podamos ayudarte</h2>
+  <p class="sec-sub">Completa este diagnostico. Con estas respuestas construimos tu sistema de contenido personalizado. Sin esta informacion, cualquier estrategia seria generica e inutil.</p>
+  <div class="diag-intro">
+    <h3>¿Como usar este formulario?</h3>
+    <p>Responde con la mayor honestidad posible. No hay respuestas correctas o incorrectas — solo informacion que nos permite construir un sistema que funcione para ti y no para alguien mas. Al terminar, usa el boton de exportar para enviarnos tus respuestas por WhatsApp o correo.</p>
+  </div>
+  <div id="diag-questions"></div>
+  <div style="text-align:center">
+    <button class="export-btn" onclick="exportDiag()">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7 7 7-7"/></svg>
+      Exportar mis respuestas (copiar al portapapeles)
+    </button>
+    <p style="font-size:12px;color:var(--txt3);margin-top:12px">Luego pega el texto en un documento Word, Google Docs o envialo directamente por WhatsApp.</p>
+  </div>
+</section>
+
+<!-- ===========================
+     SECCION 3: PRECIOS
+     =========================== -->
+<section id="precios">
+  <span class="sec-tag teal">03 — Planes y precios</span>
+  <h2 class="sec-title">Invierte una vez.<br>Construye para siempre.</h2>
+  <p class="sec-sub">Tres planes diseñados segun el nivel de compromiso y los resultados que buscas. El precio en dolares es preferencial para clientes internacionales o que prefieren pagos en divisas.</p>
+  <div class="price-grid" id="price-grid"></div>
+  <p class="tc-note">Tipo de cambio referencial: S/ 3.50 por USD. Precio en dolares es preferencial (menor precio final). Pagos: Yape, Plin, transferencia bancaria, PayPal, Wise.</p>
+</section>
+
+<!-- ===========================
+     SECCION 4: POR QUE CONTRATARNOS
+     =========================== -->
+<section id="porque">
+  <span class="sec-tag gold">04 — Por que contratarnos</span>
+  <h2 class="sec-title">No es un gasto.<br>Es el fin de perder tiempo.</h2>
+  <p class="sec-sub">Cada dia sin sistema de contenido es un dia que tu competencia construye autoridad que luego sera muy costoso recuperar. Estas son las razones reales.</p>
+
+  <div class="razones-grid">
+    <div class="razon">
+      <div class="razon-icon">📉</div>
+      <h3>Sin sistema, tu contenido no acumula</h3>
+      <p>Publicar sin estrategia es como llenar una balde con agujero. Cada pieza muere sin construir sobre la anterior. Un sistema hace que cada video sume autoridad permanente.</p>
+    </div>
+    <div class="razon">
+      <div class="razon-icon">⏱️</div>
+      <h3>Tu tiempo vale mas que el precio del servicio</h3>
+      <p>Si facturas S/ 50 por hora y pierdes 15 horas al mes intentando crear contenido sin saber como, ya perdiste S/ 750 — y sin resultados. El plan Sprint cuesta S/ 2,500 pero te devuelve decenas de horas y un sistema que perdura.</p>
+    </div>
+    <div class="razon">
+      <div class="razon-icon">🎯</div>
+      <h3>Metodologia validada — no experimentamos con tu marca</h3>
+      <p>No aprendemos con tu presupuesto. El Metodo Puente fue construido, iterado y validado en una marca real antes de ofrecerse como servicio. Eso elimina el riesgo de improvisar.</p>
+    </div>
+    <div class="razon">
+      <div class="razon-icon">🔄</div>
+      <h3>Cada sol invertido genera mas contenido que uno solo</h3>
+      <p>Una idea madre se convierte en 6+ piezas: carrusel, guion, historias, estado, video corto. No pagas por una pieza — pagas por un sistema de multiplicacion.</p>
+    </div>
+    <div class="razon">
+      <div class="razon-icon">💰</div>
+      <h3>El contenido sin conversion no sirve de nada</h3>
+      <p>Muchos tienen seguidores y no venden. Nuestro sistema disenha cada pieza con una funcion especifica: atraer, educar, convertir. El resultado es leads calificados, no solo likes.</p>
+    </div>
+    <div class="razon">
+      <div class="razon-icon">🏆</div>
+      <h3>Mientras no lo hagas, otro en tu nicho lo esta haciendo</h3>
+      <p>La autoridad en redes se construye por acumulacion. El que empieza primero con sistema gana. En 6 meses, el que tenga el sistema tendra la audiencia — y las ventas que vienen con ella.</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:20px;font-weight:700;margin:48px 0 16px">Respuestas a las objeciones mas comunes</h3>
+  <p style="font-size:14px;color:var(--txt2);margin-bottom:24px">Si alguna de estas dudas te paso por la cabeza — aca va la respuesta honesta.</p>
+  <div class="obj-grid" id="obj-grid"></div>
+
+  <div class="callout" style="margin-top:56px">
+    <h3>¿Listo para dejar de improvisar?</h3>
+    <p>El primer paso es el diagnostico. Es gratis, toma 15 minutos y nos dice exactamente que sistema necesitas. Sin diagnostico, no hay propuesta.</p>
+    <a href="#diagnostico">Completar mi diagnostico ahora</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Metodo Puente&#8482;</div>
+    <p class="footer-sub" style="margin-top:6px">Sistema profesional de contenido para marcas personales — @carlitosbuendia</p>
+    <p class="footer-sub" style="margin-top:4px">Lima, Peru · 2026</p>
+  </div>
+</footer>
+
+<script>
+const FORMATOS = [
+  {id:"reel",label:"Reels / Shorts",funcion:"ATRAER",color:"var(--red)",rows:[
+    ["Objetivo","Traer audiencia nueva al perfil. Es la puerta de entrada al sistema."],
+    ["Duracion","50 — 65 segundos (el sweet spot del algoritmo en 2026)"],
+    ["Hook ideal","Pregunta que confronta creencia falsa O estadistica que desafia la logica comun"],
+    ["Estructura","Gancho (0-5s) → Contexto (5-15s) → Contraste (15-40s) → Puente (40-50s) → CTA (50-60s)"],
+    ["Edicion clave","1.05x velocidad, subtitulos 35-40pt, pantalla dividida para comparaciones, cifras fijas 1.2s minimo"],
+    ["Dias optimos","Lunes 8 PM (contenido de mentalidad) — Sabado 8 PM (contenido polemico)"],
+  ]},
+  {id:"carrusel",label:"Carruseles",funcion:"ENSENAR",color:"var(--purple)",rows:[
+    ["Objetivo","Generar guardados y compartidos. Posicionar autoridad educativa real."],
+    ["Slides","8 slides: Portada → Diagnostico → Desarrollo → Desarrollo → Revelacion → Sintesis → Por que fallan → CTA"],
+    ["Slide estrella","El slide 6 (Revelacion): fondo dramatico, frase memorable, el que genera guardados y shares"],
+    ["Produccion","Construir slides 2-N en lote primero. La portada se diseña AL FINAL cuando el resto esta perfecto."],
+    ["CTA","Palabra clave magnetica + promesa especifica de DM en el ultimo slide"],
+    ["Dias optimos","Miercoles y Jueves 12:30 PM (pico de lectura en horario de almuerzo)"],
+  ]},
+  {id:"historias",label:"Historias",funcion:"VENDER",color:"var(--green)",rows:[
+    ["Objetivo","Convertir seguidores en leads. Las ventas reales ocurren aqui, no en el Reel."],
+    ["Cantidad","3 — 5 stories por dia con funcion especifica cada una"],
+    ["Cadencia","9 AM (teaser) → 12-2 PM (valor/poll) → 7:55 PM (countdown) → 8:05 PM (ya esta publicado) → 10 PM (reaccion DMs)"],
+    ["Tipos","Teaser, BTS grabacion, caja de preguntas, poll binario, resultado de poll, captura de DM, countdown, encuesta"],
+    ["Tono","El mas humano del sistema. Sin perfeccionismo. Selfie directo, texto en pantalla, cero produccion compleja."],
+    ["Conversion","Palabra clave en Story → DM → lead calificado → venta"],
+  ]},
+  {id:"yt",label:"YouTube largo",funcion:"PROFUNDIZAR",color:"var(--red)",rows:[
+    ["Objetivo","Construir confianza maxima y autoridad de largo plazo. SEO organico permanente."],
+    ["Duracion","12 — 18 minutos"],
+    ["Estructura","Hook (0:00-1:30) → Bridge (1:30-3:00) → Bloque 1 → Bloque 2 → Bloque 3 → CTA con encuesta"],
+    ["Bridge","El momento del puente narrativo. Conecta la tactica anterior con la mentalidad nueva. El giro del video."],
+    ["SEO","Capitulos obligatorios en descripcion. Titulo: palabra clave + promesa + contexto geografico."],
+    ["Publicacion","Domingos 8 PM — hora fija semanal. La audiencia aprende a esperarlo."],
+  ]},
+  {id:"estado",label:"Estado WhatsApp",funcion:"NUTRIR",color:"var(--teal)",rows:[
+    ["Objetivo","Mantener calor de relacion con leads que ya tienen tu numero. Conversion silenciosa."],
+    ["Formato","Imagen del slide de revelacion o frase memorable del carrusel con texto corto de 1 linea"],
+    ["Tono","Intimo, sin esfuerzo de produccion. El estado es personal, no publicidad"],
+    ["Frecuencia","1 por dia, variando entre valor educativo, BTS personal y resultados de clientes"],
+    ["CTA","Suave e indirecto: 'Responde este estado si quieres el desglose completo'"],
+    ["Diferenciacion","El estado de WhatsApp llega a quien ya te conoce. Es el cierre del embudo, no la apertura."],
+  ]},
+];
+
+const REFS = [
+  {init:"VE",name:"Victor Eras",role:"Arquitecto de estructura",bg:"#d4a843",quotecolor:"var(--gold)",
+   quote:"Las redes son maquinas de dopamina, no de aprendizaje. Entretiene primero, enseña dentro del entretenimiento.",
+   apply:"6 filtros de validacion, estructura APC de 5 partes, los 5 niveles de conciencia del comprador y el ratio de interes como metrica principal de retencion."},
+  {init:"FC",name:"Fedecaball",role:"Funcion por formato",bg:"#06b6d4",quotecolor:"var(--teal)",
+   quote:"Reels atraen. Stories venden. Carrusel enseña. Bio posiciona. Destacadas influencian.",
+   apply:"El marco operativo completo: cada formato tiene UNA funcion y solo una. Confundirlas es el error mas caro en contenido."},
+  {init:"AG",name:"Andres Garza",role:"Storytelling de mentalidad",bg:"#14b8a6",quotecolor:"var(--teal)",
+   quote:"La riqueza no se construye con hacks. Se construye con habitos y con la mentalidad correcta.",
+   apply:"Vulnerability loop, narrativa de transformacion (tactica → mentalidad → libertad), puente emocional entre el error propio y el sistema correcto."},
+  {init:"JK",name:"Jurgen Klaric",role:"Activacion reptiliana",bg:"#22c55e",quotecolor:"var(--green)",
+   quote:"El cerebro reptiliano se cierra ante la venta directa. Hay que activar emocion antes que logica.",
+   apply:"Numeros especificos como activadores de atencion. Estructura narrativa en carruseles comerciales: historia primero, precio despues. Nunca al reves."},
+  {init:"VN",name:"Vilma Nunez",role:"Conversion organica",bg:"#ec4899",quotecolor:"var(--purple)",
+   quote:"Todo contenido organico debe tener al menos un elemento que cree intencion de conversion. Sin eso, viral = vanity metric.",
+   apply:"Sistema de palabras clave magneticas: SISTEMA, LIBERTAD, ACTIVOS, VERDAD. Cada CTA tiene una promesa especifica que se cumple en DM."},
+  {init:"MM",name:"Master Munoz",role:"Postura polemica controlada",bg:"#ef4444",quotecolor:"var(--red)",
+   quote:"Tomar postura fuerte contra creencias masivas. El contenido que divide es el que mueve.",
+   apply:"Hooks de postura firme para Reels de sabado. La polemica controlada genera comentarios de desacuerdo — que el algoritmo interpreta como engagement valioso."},
+  {init:"AS",name:"Adria Sola Pastor",role:"Filosofia de riqueza",bg:"#8b5cf6",quotecolor:"var(--purple)",
+   quote:"La libertad financiera no es un numero. Es una forma de existir donde el dinero trabaja para ti.",
+   apply:"Marco filosofico de largo plazo para cuando la audiencia ya domina la tactica. Activa en semanas 5-6 para elevar la conversacion de hacks a legado."},
+];
+
+const DIAG_QS = [
+  {n:"01",q:"¿Que haces exactamente y a quien le vendes o a quien quieres llegar?",hint:"Define tu nicho, tu producto o servicio principal y el perfil de tu cliente ideal."},
+  {n:"02",q:"¿Cual es tu historia personal de autoridad en este tema? ¿Que resultado real tienes que prueba que sabes de lo que hablas?",hint:"Resultados propios, casos de clientes, logros verificables. Esto se convierte en el puente narrativo de tu contenido."},
+  {n:"03",q:"¿Por que tu y no alguien mas? ¿Que tienes o sabes que los demas en tu nicho no tienen o no cuentan?",hint:"Si no tienes respuesta clara, encontrarla juntos es parte del servicio."},
+  {n:"04",q:"¿En que plataformas tienes presencia ahora y cual es tu situacion actual? (seguidores aprox., frecuencia de publicacion, ultima vez que publicaste)",hint:"Sé honesto. Esta informacion determina el punto de partida real del sistema."},
+  {n:"05",q:"¿Que quieres lograr en los proximos 90 dias con tu contenido? Sé especifico.",hint:"Ejemplos: 500 seguidores nuevos, 20 DMs calificados por mes, vender un taller de X soles, etc."},
+  {n:"06",q:"¿Tienes algun producto, servicio o conocimiento que quieras vender? ¿Cual es y a cuanto lo venderas?",hint:"Si aun no lo tienes definido, indicalo. El sistema puede ayudarte a diseñarlo."},
+  {n:"07",q:"¿Cuanto tiempo puedes dedicar a grabar y aparecer en camara cada semana? (en horas reales, no ideales)",hint:"Esta respuesta determina el tipo de formatos que usaremos y cuanto trabajo automatizamos con IA."},
+  {n:"08",q:"¿Cuales son las 3 creencias falsas mas comunes que tiene tu audiencia sobre tu tema?",hint:"Estas son tus mejores ideas de contenido. Cada creencia falsa es un hook de alto impacto."},
+];
+
+const PLANES = [
+  {
+    plan:"PLAN 01",
+    name:"Sprint Inicial",
+    duration:"1 mes — pago unico",
+    sol:"S/ 2,500",
+    dol:"$720 USD",
+    note:"Precio en dolares es preferencial — equivale a S/ 2,520 al t.c. 3.50",
+    featured:false,
+    badge:null,
+    features:[
+      {label:"Diagnostico + estrategia personalizada"},
+      {label:"4 ideas madre trabajadas"},
+      {label:"2 formatos por idea: Carrusel + Historias"},
+      {label:"8 piezas de contenido completas (copy incluido)"},
+      {label:"8 guiones cortos en 2 estilos: POV y Personaje"},
+      {label:"Caption optimizado para cada pieza"},
+      {label:"Edicion de historias y carruseles"},
+      {label:"1 edicion de video corto (60-90 seg)"},
+    ]
+  },
+  {
+    plan:"PLAN 02",
+    name:"Gestion Pro",
+    duration:"3 meses — facturacion mensual",
+    sol:"S/ 3,000/mes",
+    dol:"$850 USD/mes",
+    note:"Precio en dolares es preferencial — equivale a S/ 2,975 al t.c. 3.50",
+    featured:true,
+    badge:"Mas completo",
+    features:[
+      {label:"Todo lo del Sprint Inicial"},
+      {label:"6 ideas madre por mes"},
+      {label:"2 formatos: Carrusel + Historias"},
+      {label:"12 piezas de contenido completas"},
+      {label:"24 guiones cortos en 4 estilos: POV, Personaje, Pantalla, Selfie"},
+      {label:"Caption optimizado para cada pieza"},
+      {label:"Edicion de historias y carruseles"},
+      {label:"2 ediciones de video corto (60-90 seg) por mes"},
+      {label:"Analisis mensual de metricas + ajuste de sistema"},
+    ]
+  },
+  {
+    plan:"PLAN 03",
+    name:"Sistema Maestro",
+    duration:"4 meses — facturacion mensual",
+    sol:"S/ 3,700/mes",
+    dol:"$1,060 USD/mes",
+    note:"Precio en dolares es preferencial — equivale a S/ 3,710 al t.c. 3.50",
+    featured:false,
+    badge:null,
+    features:[
+      {label:"Todo lo del Sprint Inicial + Gestion Pro"},
+      {label:"8 ideas madre por mes"},
+      {label:"2 formatos: Carrusel + Historias"},
+      {label:"16 piezas de contenido completas"},
+      {label:"48 guiones cortos en 6 estilos: POV, Personaje, Pantalla, Selfie, Documental, Podcast"},
+      {label:"3 guiones largos para videos de YouTube (12-18 min)"},
+      {label:"Caption optimizado para cada pieza"},
+      {label:"3 ediciones de video corto (60-90 seg) por mes"},
+      {label:"Analisis mensual de metricas"},
+      {label:"Roadmap de monetizacion personalizado"},
+    ]
+  },
+];
+
+const OBJECIONES = [
+  {icon:"💰",q:"Es muy caro para lo que necesito",
+   a:`Entiendo la duda — pero pensemoslo diferente. Si dedicas 15 horas al mes intentando crear contenido sin sistema y sin resultados, y facturas S/ 50 por hora, ya estas perdiendo S/ 750 al mes en tiempo. Mas el costo de oportunidad de no crecer.
+
+El plan Sprint es una inversion de S/ 2,500 por un mes. Pero al final tienes: un sistema estructurado, 8 piezas listas, guiones para los proximos meses y un embudo que puede generar ventas de forma organica.
+
+La pregunta real no es si es caro. Es cuanto estas perdiendo por no tenerlo.`,
+   highlight:"Sin sistema, cada mes que pasa tu competencia construye autoridad que luego te costara el doble recuperar."},
+  {icon:"🤔",q:"Necesito pensarlo — no estoy listo todavia",
+   a:`Completamente valido. Pero hay algo que necesitas saber: la autoridad en redes se construye por acumulacion. El que empieza primero, gana. El que espera "el momento perfecto" empieza 6 meses despues y tiene que escalar una montana que el otro ya subio.
+
+No te pedimos que decidas hoy el plan completo. El primer paso es el diagnostico — es gratuito y toma 15 minutos. Con eso ya tienes claridad sobre donde estas y hacia donde ir, con o sin nosotros.`,
+   highlight:"El mejor momento para empezar fue hace 6 meses. El segundo mejor momento es hoy."},
+  {icon:"😕",q:"No se si tengo suficiente para contar o si mi nicho funciona en redes",
+   a:`Esta es la objecion mas comun — y la mas reveladora. Porque si tienes conocimiento real en un area, hay audiencia que necesita ese conocimiento. El problema no es el nicho. El problema es no saber como convertir ese conocimiento en contenido que conecte.
+
+Para eso existe el sistema. Nuestro trabajo es descubrir las creencias falsas de tu audiencia, construir los hooks que las confrontan, y crear las piezas que generan autoridad. Tu traes el conocimiento. Nosotros lo convertimos en contenido.`,
+   highlight:"Cualquier persona con conocimiento real y disposicion para aparecer puede construir una marca personal solida. El sistema hace lo demas."},
+  {icon:"🔁",q:"Ya probe antes con otra persona y no funciono",
+   a:`Eso es exactamente lo que mas escuchamos — y la razon es casi siempre la misma: no habia sistema. Habia tareas (posts, carruseles, stories) pero sin funcion definida, sin estructura de guion, sin validacion de ideas, sin embudo.
+
+La diferencia del Metodo Puente es que cada pieza tiene una razon de existir dentro de un sistema mas grande. No publicamos por publicar — construimos autoridad de forma deliberada, pieza a pieza, con metricas que muestran si va funcionando.`,
+   highlight:"El contenido sin sistema es ruido. El contenido con sistema es autoridad acumulada."},
+  {icon:"⏰",q:"No tengo tiempo para grabar y estar en camaras",
+   a:`Ese es exactamente el problema que resolvemos — no el que te lo generamos. El sistema esta disenado para maxima produccion con minimo tiempo del cliente. Con 30-60 minutos de grabacion por semana, generamos el contenido de todo el mes.
+
+Ademas, varios formatos (carruseles, estados de WhatsApp, stories de texto) no requieren camara. Y para videos que si la requieren, los guiones estan tan bien estructurados que en 2-3 tomas ya tienes el material necesario.`,
+   highlight:"No necesitas 3 horas a la semana. Necesitas 30 minutos bien usados con el guion correcto."},
+  {icon:"❓",q:"¿Como se que esto va a funcionar para mi nicho especifico?",
+   a:`La metodologia es independiente del nicho. La estructura del gancho funciona igual si vendes coaching de vida, servicios legales, recetas de cocina o servicios financieros. Lo que cambia son los temas, los hooks y las palabras clave — no la estructura.
+
+Hemos aplicado este sistema en nichos como finanzas personales, importacion, gastronomia, docencia, maquillaje profesional y emprendimiento. La logica es la misma: creencias falsas de la audiencia + estructura validada + funcion por formato = autoridad real.`,
+   highlight:"El sistema no es para un nicho. Es para cualquier persona con conocimiento real y disposicion para comunicarlo."},
+];
+
+function buildFormatos(){
+  const tabsEl=document.getElementById("formato-tabs");
+  const panelsEl=document.getElementById("formato-panels");
+  FORMATOS.forEach((f,i)=>{
+    const tb=document.createElement("button");
+    tb.className="ftab"+(i===0?" active":"");
+    tb.textContent=f.label;
+    tb.onclick=()=>{
+      document.querySelectorAll(".ftab").forEach(b=>b.classList.remove("active"));
+      document.querySelectorAll(".formato-panel").forEach(p=>p.classList.remove("active"));
+      tb.classList.add("active");
+      document.getElementById("fp-"+f.id).classList.add("active");
+    };
+    tabsEl.appendChild(tb);
+    const pn=document.createElement("div");
+    pn.className="formato-panel"+(i===0?" active":"");
+    pn.id="fp-"+f.id;
+    const rows=f.rows.map(r=>`<div class="formato-row"><div class="formato-key">${r[0]}</div><div class="formato-val">${r[1]}</div></div>`).join("");
+    pn.innerHTML=`<div class="formato-detail"><div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><span style="font-size:22px;font-weight:900;color:${f.color}">${f.label}</span><span class="badge badge-gold" style="font-size:10px">Funcion: ${f.funcion}</span></div>${rows}</div>`;
+    panelsEl.appendChild(pn);
+  });
+}
+
+function buildRefs(){
+  const el=document.getElementById("ref-grid");
+  REFS.forEach(r=>{
+    el.innerHTML+=`<div class="ref-card">
+      <div class="ref-avatar" style="background:${r.bg}">${r.init}</div>
+      <div class="ref-name">${r.name}</div>
+      <div class="ref-role" style="color:${r.quotecolor}">${r.role}</div>
+      <div class="ref-quote" style="border-left:2px solid ${r.quotecolor}">"${r.quote}"</div>
+      <div class="ref-apply"><strong>Lo que aporta al sistema:</strong>${r.apply}</div>
+    </div>`;
+  });
+}
+
+function buildDiag(){
+  const el=document.getElementById("diag-questions");
+  DIAG_QS.forEach(q=>{
+    el.innerHTML+=`<div class="question-card">
+      <div class="q-num">Pregunta ${q.n} de ${DIAG_QS.length}</div>
+      <div class="q-text">${q.q}</div>
+      <textarea class="q-area" id="qa-${q.n}" placeholder="Escribe tu respuesta aqui..."></textarea>
+      <div class="q-hint">${q.hint}</div>
+    </div>`;
+  });
+}
+
+function exportDiag(){
+  let text="DIAGNOSTICO DE MARCA PERSONAL — METODO PUENTE\n";
+  text+="=".repeat(50)+"\n\n";
+  DIAG_QS.forEach(q=>{
+    const val=document.getElementById("qa-"+q.n)?.value?.trim()||"(sin respuesta)";
+    text+=`PREGUNTA ${q.n}: ${q.q}\nRESPUESTA: ${val}\n\n`;
+  });
+  text+="=".repeat(50)+"\n";
+  text+="Enviado desde el portal de diagnostico del Metodo Puente";
+  navigator.clipboard.writeText(text).then(()=>{
+    alert("Tus respuestas fueron copiadas al portapapeles.\n\nAhora pegalas en un documento Word, Google Docs o por WhatsApp.");
+  }).catch(()=>{
+    const ta=document.createElement("textarea");
+    ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);
+    alert("Respuestas copiadas. Pegalas en un documento o WhatsApp.");
+  });
+}
+
+function buildPrecios(){
+  const el=document.getElementById("price-grid");
+  PLANES.forEach(p=>{
+    const feats=p.features.map(f=>`<div class="price-feature"><span class="pf-check">✓</span><span>${f.label}</span></div>`).join("");
+    el.innerHTML+=`<div class="price-card${p.featured?" featured":""}">
+      ${p.badge?`<div class="price-featured-badge">${p.badge}</div>`:""}
+      <div class="price-plan">${p.plan}</div>
+      <div class="price-name">${p.name}</div>
+      <div class="price-duration">${p.duration}</div>
+      <div class="price-amount"><span class="price-sol">${p.sol}</span><span class="price-dol">${p.dol} preferencial</span></div>
+      <div class="price-note">${p.note}</div>
+      <div class="price-divider"></div>
+      <div class="price-label">Incluye</div>
+      ${feats}
+      <a class="price-cta" href="#diagnostico">Quiero este plan</a>
+    </div>`;
+  });
+}
+
+function buildObjeciones(){
+  const el=document.getElementById("obj-grid");
+  OBJECIONES.forEach(o=>{
+    const card=document.createElement("div");
+    card.className="obj-card";
+    card.innerHTML=`<div class="obj-head">
+      <span class="obj-icon">${o.icon}</span>
+      <span class="obj-question">"${o.q}"</span>
+      <span class="obj-chev">›</span>
+    </div>
+    <div class="obj-body">
+      <div class="obj-label">La respuesta honesta</div>
+      ${o.a.split("\n\n").map(p=>`<p>${p}</p>`).join("")}
+      <div class="obj-highlight">${o.highlight}</div>
+    </div>`;
+    card.querySelector(".obj-head").onclick=()=>card.classList.toggle("open");
+    el.appendChild(card);
+  });
+}
+
+// NAV HIGHLIGHT
+const sections=["metodologia","diagnostico","precios","porque"];
+const navLinks=document.querySelectorAll(".nav-link");
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(l=>l.classList.remove("active"));
+      const active=document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if(active)active.classList.add("active");
+    }
+  });
+},{threshold:.25});
+sections.forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el);});
+
+buildFormatos();buildRefs();buildDiag();buildPrecios();buildObjeciones();
+</script>
+</body>
+</html>
